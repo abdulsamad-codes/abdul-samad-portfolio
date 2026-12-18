@@ -1,0 +1,31 @@
+---
+import { experience } from '../data/site';
+import Section from './Section.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+---
+
+<Section id="experience" eyebrow="Experience" title="Internships" class="bg-slate-50 dark:bg-slate-900/40">
+  <ol class="relative space-y-10 border-l border-slate-200 pl-8 dark:border-slate-800">
+    {
+      experience.map((job) => (
+        <li class="relative">
+          <span class="absolute top-1.5 -left-[2.4rem] h-3.5 w-3.5 rounded-full border-2 border-white bg-brand-600 ring-4 ring-brand-100 dark:border-slate-950 dark:bg-brand-400 dark:ring-brand-500/20" />
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+              {job.role} <span class="text-brand-600 dark:text-brand-400">· {job.company}</span>
+            </h3>
+            <PlaceholderBadge show={!!job.placeholder} />
+          </div>
+          <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+            {job.period} · {job.location}
+          </p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm marker:text-brand-500">
+            {job.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

@@ -1,0 +1,92 @@
+---
+import { projects, otherProjects, research } from '../data/site';
+import Section from './Section.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+import Icon from './Icon.astro';
+
+const external = (href: string) => href.startsWith('http');
+---
+
+<Section id="projects" eyebrow="Projects" title="Things I've built" class="bg-slate-50 dark:bg-slate-900/40">
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.map((p) => (
+        <li class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+            <PlaceholderBadge show={!!p.placeholder} />
+          </div>
+          <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{p.context}</p>
+          <p class="mt-3 text-sm leading-relaxed">{p.description}</p>
+          {p.highlights.length > 0 && (
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-sm marker:text-brand-500">
+              {p.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          )}
+          <div class="flex-1" />
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+            {p.tags.map((t) => (
+              <li class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-400">
+                {t}
+              </li>
+            ))}
+          </ul>
+          {p.links.length > 0 && (
+            <div class="mt-5 flex gap-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+              {p.links.map((l) => (
+                <a
+                  href={l.href}
+                  target={external(l.href) ? '_blank' : undefined}
+                  rel={external(l.href) ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400"
+                >
+                  {l.label}
+                  <Icon name="arrow" class="h-3.5 w-3.5" />
+                  <span class="sr-only">for {p.title}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-14 grid gap-10 md:grid-cols-[3fr_2fr]">
+    <div>
+      <h3 class="text-xl font-semibold text-slate-900 dark:text-white">Research</h3>
+      <ul class="mt-4 space-y-4">
+        {
+          research.map((r) => (
+            <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-semibold text-slate-900 dark:text-white">{r.title}</p>
+                <PlaceholderBadge show={!!r.placeholder} />
+              </div>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{r.meta}</p>
+              {r.summary && <p class="mt-2 text-sm">{r.summary}</p>}
+              {r.links.map((l) => (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 mr-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400"
+                >
+                  {l.label} <Icon name="arrow" class="h-3.5 w-3.5" />
+                </a>
+              ))}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-slate-900 dark:text-white">Also built</h3>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm marker:text-brand-500">
+        {otherProjects.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

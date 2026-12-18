@@ -1,0 +1,18 @@
+---
+/** Small visual marker for content that still needs real details (see src/data/site.ts). */
+interface Props {
+  show?: boolean;
+}
+const { show = true } = Astro.props;
+---
+
+{
+  show && (
+    <span
+      class="inline-flex items-center gap-1 rounded-full border border-dashed border-amber-400 bg-amber-50 px-2 py-0.5 text-[11px] font-medium tracking-wide text-amber-700 uppercase dark:border-amber-500/60 dark:bg-amber-500/10 dark:text-amber-300"
+      title="Placeholder content: replace in src/data/site.ts"
+    >
+      Placeholder
+    </span>
+  )
+}

@@ -1,0 +1,37 @@
+---
+import { contact } from '../data/site';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+---
+
+<Section id="contact" eyebrow="Contact" title={contact.heading}>
+  <div
+    class="rounded-3xl bg-gradient-to-br from-brand-600 to-fuchsia-600 p-8 text-white shadow-xl sm:p-12 dark:from-brand-700 dark:to-fuchsia-800"
+  >
+    <p class="max-w-2xl text-lg leading-relaxed text-white/90">{contact.blurb}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${contact.email}`}
+        class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-sm transition hover:bg-brand-50"
+      >
+        <Icon name="email" class="h-4 w-4" />
+        {contact.email}
+      </a>
+      <PlaceholderBadge show={contact.emailIsPlaceholder} />
+      {
+        contact.socials.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+          >
+            <Icon name={s.icon} class="h-4 w-4" />
+            {s.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Section>
