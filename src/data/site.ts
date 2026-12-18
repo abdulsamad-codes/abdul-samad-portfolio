@@ -89,6 +89,20 @@ const GITHUB = 'https://github.com/abdulsamad-codes';
 
 export const projects: Project[] = [
   {
+    title: 'Dastak',
+    context: 'Citizen-service AI assistant · KPITB internship · Jul–Aug 2026',
+    description:
+      'A retrieval-augmented assistant that helps citizens navigate Khyber Pakhtunkhwa government digital services. It blends ChromaDB semantic search with BM25 keyword search, so it matches both what people mean and the exact service names they type. Abstention guardrails make it say “I don’t know” when the source documents don’t support an answer, instead of guessing.',
+    highlights: [
+      'Hybrid vector and lexical retrieval with LangGraph orchestration',
+      'Abstention guardrails against unsupported answers',
+      'Knowledge base built from a guide I wrote covering 17 government services',
+      'In development with KPITB; services are being added',
+    ],
+    tags: ['Python', 'LangChain', 'LangGraph', 'ChromaDB', 'BM25'],
+    links: [],
+  },
+  {
     title: 'Thalven AI',
     context: 'GDG DevFest Buildathon · Nov 2026',
     description:
@@ -99,7 +113,7 @@ export const projects: Project[] = [
       'Prompt-injection guardrails and bidirectional voice',
     ],
     tags: ['Python', 'FastAPI', 'PostgreSQL'],
-    // PLACEHOLDER: add the repo and demo links.
+    // PLACEHOLDER: points at the GitHub profile until the Thalven AI repo link is known.
     links: [{ label: 'GitHub', href: GITHUB }],
     placeholder: true,
   },
@@ -139,18 +153,18 @@ export const projects: Project[] = [
     links: [],
     placeholder: true,
   },
-  // PLACEHOLDER: two KPITB projects (Dastak citizen-service assistant and a
-  // document verification pipeline) are drafted in the copy doc but held back
-  // until Abdul confirms they can be shown publicly.
   {
-    title: 'Government AI project',
+    title: 'Document Verification Pipeline',
     context: 'KPITB internship · Jul–Aug 2026',
     description:
-      'Details coming soon. This project is waiting on approval before it can be described publicly.',
-    highlights: [],
-    tags: ['Python', 'RAG'],
+      'An automated checker for scanned financial documents. It extracts text from KYC forms, bank statements and invoices, scores its own confidence, and runs a rule engine that flags format mismatches, missing fields and invalid account numbers. A React front end shows the extracted data and highlights failures in real time.',
+    highlights: [
+      'OCR extraction with per-field confidence scores',
+      'Rule-based validation engine',
+      'Presented to department stakeholders, who asked for batch processing and Urdu-script OCR next',
+    ],
+    tags: ['Python', 'PaddleOCR', 'PyMuPDF', 'React'],
     links: [],
-    placeholder: true,
   },
 ];
 
@@ -176,12 +190,12 @@ export const experience: Job[] = [
     company: 'Khyber Pakhtunkhwa IT Board (KPITB)',
     location: 'Peshawar, on-site',
     period: 'Jul – Aug 2026',
-    // PLACEHOLDER: detailed bullets are held back until Abdul confirms the KPITB work can be public.
     highlights: [
-      'Built retrieval-augmented and document-AI systems for public digital services.',
+      'Built Dastak, a hybrid-RAG citizen-service assistant with abstention guardrails (LangChain, LangGraph, ChromaDB, BM25).',
+      'Built an OCR document-verification pipeline with confidence scoring, rule-based validation and a React interface.',
+      'Owned technical documentation: a structured guide to 17 KP government services.',
       'Parsed Annual Development Programme budget PDFs into structured datasets with pdfplumber.',
     ],
-    placeholder: true,
   },
   {
     role: 'Artificial Intelligence Intern',
@@ -240,9 +254,8 @@ export const achievements = [
 
 export const contact = {
   heading: 'Let’s build something reliable.',
-  // PLACEHOLDER: waiting on Abdul to pick which email to show.
-  email: 'hello@example.com',
-  emailIsPlaceholder: true,
+  email: 'bsse.243203624@imsciences.edu.pk',
+  emailIsPlaceholder: false,
   blurb:
     'I’m open to AI/ML and software engineering internships, research collaborations and interesting problems. The fastest way to reach me is email.',
   socials: [
