@@ -1,0 +1,107 @@
+---
+import { site, contact } from '../data/site';
+import Icon from './Icon.astro';
+
+const initials = site.name
+  .split(' ')
+  .map((p) => p[0])
+  .join('');
+---
+
+<section id="top" class="relative overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center blur-3xl"
+  >
+    <div
+      class="aspect-[16/9] w-[64rem] bg-gradient-to-tr from-brand-400 via-fuchsia-300 to-sky-300 opacity-25 dark:opacity-15"
+      style="clip-path: polygon(20% 30%, 45% 0%, 80% 20%, 100% 55%, 75% 100%, 35% 80%, 0% 70%)"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto grid max-w-5xl items-center gap-12 px-6 pt-20 pb-24 sm:pt-28 md:grid-cols-[1fr_auto]">
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        {
+          site.availability && (
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-500" />
+              {site.availability}
+            </span>
+          )
+        }
+      </div>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+        Hi, I'm {site.name}.
+        <span class="mt-2 block bg-gradient-to-r from-brand-600 to-fuchsia-500 bg-clip-text text-transparent dark:from-brand-400 dark:to-fuchsia-400">
+          {site.role}
+        </span>
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{site.tagline}</p>
+
+      <p class="mt-4 max-w-2xl text-sm font-medium text-slate-700 dark:text-slate-300">{site.credential}</p>
+      <p class="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+        <Icon name="pin" class="h-4 w-4" />
+        {site.location}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+        >
+          View projects <Icon name="arrow" class="h-4 w-4" />
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-900"
+        >
+          Get in touch
+        </a>
+        {
+          site.resumeUrl && (
+            <a
+              href={site.resumeUrl}
+              download
+              class="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-700 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400"
+            >
+              <Icon name="download" class="h-4 w-4" /> Download CV
+            </a>
+          )
+        }
+      </div>
+
+      <ul class="mt-8 flex items-center gap-2">
+        {
+          contact.socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              >
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- PLACEHOLDER: Abdul wants a headshot; waiting on the photo. Swap this monogram for a photo, e.g. <img src="/profile.jpg" alt="Abdul Samad" class="..."/> -->
+    <div class="order-first md:order-last">
+      <div
+        class="flex h-40 w-40 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-5xl font-bold text-white shadow-xl ring-8 shadow-brand-500/20 ring-white sm:h-56 sm:w-56 sm:text-7xl dark:ring-slate-900"
+        role="img"
+        aria-label={`${site.name} monogram`}
+      >
+        {initials}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import PlaceholderBadge from './PlaceholderBadge.astro';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  placeholder?: boolean;
+  class?: string;
+}
+const { id, eyebrow, title, placeholder = false, class: className = '' } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class:list={['py-20 sm:py-28', className]}>
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-12 flex flex-wrap items-end gap-3">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-brand-600 uppercase dark:text-brand-400">{eyebrow}</p>
+        <h2 id={`${id}-title`} class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          {title}
+        </h2>
+      </div>
+      <PlaceholderBadge show={placeholder} />
+    </div>
+    <slot />
+  </div>
+</section>
